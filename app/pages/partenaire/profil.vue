@@ -1,7 +1,7 @@
 <script setup>
-definePageMeta({ layout: 'dashboard', title: 'Mon profil' })
+definePageMeta({ layout: 'dashboard' })
 </script>
 
 <template>
-  <ProfileCard />
+  <ProfileView />
 </template>

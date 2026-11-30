@@ -1,14 +1,14 @@
 <script setup>
-/** Sans v-model : lecture seule. Avec v-model : l'utilisateur choisit la note. */
-const props = defineProps({ modelValue: { type: Number, default: 0 }, editable: Boolean })
+const props = defineProps({ modelValue: { type: Number, default: 0 }, editable: Boolean, size: { type: Number, default: 16 } })
 const emit = defineEmits(['update:modelValue'])
+const plein = (i) => props.modelValue >= i - 0.25
+const demi = (i) => !plein(i) && props.modelValue >= i - 0.75
 </script>
 
 <template>
-  <span v-if="!editable" class="etoiles" :aria-label="`${modelValue} sur 5`">
-    <span v-for="n in 5" :key="n" :class="{ on: n <= modelValue }">★</span>
-  </span>
-  <span v-else class="etoiles">
-    <button v-for="n in 5" :key="n" type="button" :class="{ on: n <= modelValue }" :aria-label="`${n} étoiles`" @click="emit('update:modelValue', n)">★</button>
+  <span class="stars">
+    <component :is="editable ? 'button' : 'span'" v-for="i in 5" :key="i" :type="editable ? 'button' : undefined" :style="editable ? 'background:none;border:0;padding:2px;cursor:pointer' : ''" @click="editable && emit('update:modelValue', i)">
+      <UiIcon name="star" :size="size" :fill="plein(i) || demi(i)" :style="{ opacity: !plein(i) && !demi(i) ? 0.35 : demi(i) ? 0.55 : 1 }" />
+    </component>
   </span>
 </template>

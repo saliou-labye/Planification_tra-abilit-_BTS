@@ -1,6 +1,6 @@
 export const useAuth = () => {
   const api = useApi()
-  const token = useCookie('token', { maxAge: 60 * 60 * 24 * 7 })
+  const token = useToken()
   const user = useState('user', () => null)
   const role = useState('role', () => null)
   const profilId = useState('profilId', () => null)
@@ -13,7 +13,7 @@ export const useAuth = () => {
   }
 
   const ouvrir = async (res) => {
-    token.value = res.token
+    token.value = res.token // le jeton est disponible immédiatement pour l'appel suivant
     await fetchMe()
     return ROLE_HOME[role.value] || '/connexion'
   }

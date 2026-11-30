@@ -5,7 +5,7 @@ export const useLoad = (fn) => {
   const error = ref('')
 
   const reload = async () => {
-    loading.value = true
+    loading.value = data.value === null // les rechargements suivants se font sans faire clignoter la page
     error.value = ''
     try {
       data.value = await fn()

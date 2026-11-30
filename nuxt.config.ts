@@ -5,8 +5,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
-      apiBase: 'http://127.0.0.1:8000/api', // adresse de votre backend Laravel
-      montantMensuel: 2000, // facture mensuelle en FCFA
+      apiBase: 'http://127.0.0.1:8000/api',
+      montantMensuel: 2000,
     },
   },
   app: {
